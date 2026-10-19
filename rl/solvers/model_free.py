@@ -39,7 +39,10 @@ def get_sample[StateT: Hashable, ActionT: Hashable](
     ModelFreePolicy | None,
 ]:
     _idx = n_episode
-    _v, _q = Vpi(v.copy(), MF.states), Qpi(q.copy(), MF.stateaction)
+    _v, _q = (
+        Vpi(v.copy(), MF.states),
+        Qpi[tuple[StateT, ActionT]](q.copy(), MF.stateaction),
+    )
     _pi = None
     if optimize:
         _pi = ModelFreePolicy(MF.actions.N, MF.states.N)
@@ -252,7 +255,11 @@ def _visit_monte_carlo[StateT: Hashable, ActionT: Hashable](
             (idx, s_v, s_q, sample) = get_sample(MF, v, q, π, n_episode, optimize)
             samples.append(Sample(idx, s_v, s_q, sample))
 
-    return Vpi(v, MF.states), Qpi(q, MF.stateaction), Samples(samples)
+    return (
+        Vpi(v, MF.states),
+        Qpi[tuple[StateT, ActionT]](q, MF.stateaction),
+        Samples(samples),
+    )
 
 
 def off_policy_mc[StateT: Hashable, ActionT: Hashable](
@@ -434,7 +441,11 @@ def _off_policy_monte_carlo[StateT: Hashable, ActionT: Hashable](
             (idx, s_v, s_q, sample) = get_sample(MF, v, q, π, n_episode, optimize)
             samples.append(Sample(idx, s_v, s_q, sample))
 
-    return Vpi(v, MF.states), Qpi(q, MF.stateaction), Samples(samples)
+    return (
+        Vpi(v, MF.states),
+        Qpi[tuple[StateT, ActionT]](q, MF.stateaction),
+        Samples(samples),
+    )
 
 
 def tdn[StateT: Hashable, ActionT: Hashable](
@@ -1028,4 +1039,8 @@ def _n_tree_backup[StateT: Hashable, ActionT: Hashable](
             sample = get_sample(MF, v, q, π, n_episode, optimize)
             samples.append(Sample(*sample))
 
-    return Vpi(v, MF.states), Qpi(q, MF.stateaction), Samples(samples)
+    return (
+        Vpi(v, MF.states),
+        Qpi[tuple[StateT, ActionT]](q, MF.stateaction),
+        Samples(samples),
+    )

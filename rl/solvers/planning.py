@@ -152,7 +152,11 @@ def _dyna_q[StateT: Hashable, ActionT: Hashable](
         if n_episode % sample_step == 0:
             samples.append(Sample(*get_sample(MF, v, q, π, n_episode, True)))
 
-    return Vpi(v, MF.states), Qpi(q, MF.stateaction), Samples(samples)
+    return (
+        Vpi(v, MF.states),
+        Qpi[tuple[StateT, ActionT]](q, MF.stateaction),
+        Samples(samples),
+    )
 
 
 def priosweep[StateT: Hashable, ActionT: Hashable](
@@ -280,7 +284,11 @@ def _priosweep[StateT: Hashable, ActionT: Hashable](
         if n_episode % sample_step == 0:
             samples.append(Sample(*get_sample(MF, v, q, π, n_episode, True)))
 
-    return Vpi(v, MF.states), Qpi(q, MF.stateaction), Samples(samples)
+    return (
+        Vpi(v, MF.states),
+        Qpi[tuple[StateT, ActionT]](q, MF.stateaction),
+        Samples(samples),
+    )
 
 
 def t_sampling[StateT: Hashable, ActionT: Hashable](
@@ -378,7 +386,11 @@ def _t_sampling[StateT: Hashable, ActionT: Hashable](
         if n_episode % sample_step == 0:
             samples.append(Sample(*get_sample(MF, v, q, π, n_episode, optimize)))
 
-    return Vpi(v, MF.states), Qpi(q, MF.stateaction), Samples(samples)
+    return (
+        Vpi(v, MF.states),
+        Qpi[tuple[StateT, ActionT]](q, MF.stateaction),
+        Samples(samples),
+    )
 
 
 def rtdp():

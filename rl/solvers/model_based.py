@@ -31,7 +31,10 @@ def get_sample[StateT: Hashable, ActionT: Hashable](
     _idx = n_iter
     # TODO: refactor, there is no states tabular index here
     # and there is not stateaction
-    _v, _q = Vpi(v.copy(), mdp.states), Qpi(q.copy(), mdp.stateaction)
+    _v, _q = (
+        Vpi(v.copy(), mdp.states),
+        Qpi[tuple[StateT, ActionT]](q.copy(), mdp.stateaction),
+    )
     _pi = None
     return (_idx, _v, _q, _pi)
 
@@ -107,7 +110,7 @@ def _vq_pi_iter_naive[StateT: Hashable, ActionT: Hashable](
     vπ = v_i
     qπ = r_sa + (p_s @ vπ).T
 
-    return Vpi(vπ, idx=mdp.states), Qpi(qπ, idx=mdp.stateaction)
+    return Vpi(vπ, idx=mdp.states), Qpi[tuple[StateT, ActionT]](qπ, idx=mdp.stateaction)
 
 
 def policy_iteration[StateT: Hashable, ActionT: Hashable](
@@ -207,7 +210,7 @@ def _value_iteration[StateT: Hashable, ActionT: Hashable](
 
     q_i = r_sa + γ * (p_s @ v_i).T
     policy.update_policy(q_i)
-    return Vpi(v_i, mdp.states), Qpi(q_i, mdp.stateaction)
+    return Vpi(v_i, mdp.states), Qpi[tuple[StateT, ActionT]](q_i, mdp.stateaction)
 
 
 from rl.model_based import MDP, MarkovPolicy  # noqa
