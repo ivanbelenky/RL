@@ -165,7 +165,6 @@ cython_debug/
 .ruff_cache/
 
 
-# scratch and tmp
-
+# Local scratch experiments and temporary files
 scratch/
 tmp/
